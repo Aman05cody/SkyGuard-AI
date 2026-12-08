@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "readings": 12,
+    "alerts": 0,
+    "genuine_passes": 0,
+    "expected_classification": "Normal"
+  },
+  "spike": {
+    "readings": 7,
+    "alerts": 1,
+    "genuine_passes": 0,
+    "expected_classification": "Spike"
+  },
+  "frozen": {
+    "readings": 8,
+    "alerts": 1,
+    "genuine_passes": 0,
+    "expected_classification": "Frozen"
+  },
+  "heatwave": {
+    "readings": 36,
+    "alerts": 0,
+    "genuine_passes": 29,
+    "expected_classification": "Genuine Event"
+  },
+  "live_station": {
+    "readings": 2,
+    "dropout_preserved_as_gap": true
+  },
+  "two_second_rate_limit": true,
+  "passed": true
+}

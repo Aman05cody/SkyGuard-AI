@@ -1,0 +1,22 @@
+{
+  "source": "SYNTHETIC_SMOKE_TEST_ONLY",
+  "checks": "passed",
+  "metrics": {
+    "rows": 17544,
+    "TP": 218,
+    "FP": 67,
+    "TN": 17114,
+    "FN": 145,
+    "precision": 0.7649122807017544,
+    "recall": 0.6005509641873278,
+    "f1": 0.6728395061728395,
+    "false_alarm_rate": 0.0038996565974041093,
+    "heatwave_fpr": 0.0,
+    "heatwave_rows": 168,
+    "heatwave_false_alarms": 0,
+    "heatwave_guard_passes": 100,
+    "event_recall": 1.0,
+    "events_detected": 17,
+    "events_total": 17
+  }
+}

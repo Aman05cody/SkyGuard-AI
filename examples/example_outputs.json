@@ -1,0 +1,294 @@
+[
+  {
+    "anomaly_id": "SG-20240625T220000",
+    "timestamp": "2024-06-25T22:00:00",
+    "parameter": "temperature_c",
+    "fault_type": "Spike",
+    "confidence": 90.0,
+    "confidence_is_calibrated": false,
+    "severity": "High",
+    "explanation": "SHAP (statistical ensemble score): Temperature seasonal residual raises the score (65.8% of absolute SHAP attribution); Temperature raises the score (28.9% of absolute SHAP attribution).\nTemperature changed +22.47 °C in 1 h; pressure changed +0.19 hPa and humidity +2.00 percentage points. A strong hourly jump triggered the suspected spike rule.",
+    "shap_values": {
+      "temperature_c": 19.83871429449452,
+      "pressure_hpa": 0.8347397791811768,
+      "humidity_pct": 0.8654765357682144,
+      "hour_of_day": 0.0,
+      "residual_temp": 45.1741272722391,
+      "residual_pressure": -0.5525092229604384,
+      "residual_humidity": 1.3685470410680383
+    },
+    "top_features": [
+      {
+        "feature": "residual_temp",
+        "name": "Temperature seasonal residual",
+        "shap_value": 45.1741272722391,
+        "contribution_pct": 65.81876641743142,
+        "direction": "raises"
+      },
+      {
+        "feature": "temperature_c",
+        "name": "Temperature",
+        "shap_value": 19.83871429449452,
+        "contribution_pct": 28.905034386218734,
+        "direction": "raises"
+      }
+    ],
+    "shap_scope": "statistical_ensemble",
+    "shap_base_value": 9.851636103071211,
+    "shap_explained_score": 77.38073180286185,
+    "shap_status": "computed",
+    "original_values": {
+      "temperature_c": 51.661,
+      "pressure_hpa": 1004.776,
+      "humidity_pct": 69.35
+    },
+    "corrected_values": {
+      "temperature_c": 29.177195193646313
+    },
+    "imputation": {
+      "temperature_c": {
+        "original": 51.661,
+        "corrected": 29.177195193646313,
+        "unit": "°C",
+        "seasonal_expected": 29.123132643838662,
+        "last_good_value": 29.187,
+        "last_good_timestamp": "2024-06-25T21:00:00",
+        "last_good_weight": 0.8464817248906141,
+        "method": "causal_seasonal_blend",
+        "is_estimate": true
+      }
+    },
+    "correction_status": "suggested"
+  },
+  {
+    "anomaly_id": "SG-20240531T230000",
+    "timestamp": "2024-05-31T23:00:00",
+    "parameter": "humidity_pct",
+    "fault_type": "Frozen",
+    "confidence": 84.0,
+    "confidence_is_calibrated": false,
+    "severity": "Medium",
+    "explanation": "SHAP (statistical ensemble score): Humidity seasonal residual raises the score (49.5% of absolute SHAP attribution); Relative humidity raises the score (23.3% of absolute SHAP attribution).\nRelative humidity repeated across three hourly samples (2 h elapsed) despite changing expected or other readings; suspected stuck sensor.",
+    "shap_values": {
+      "temperature_c": -1.5641893047235378,
+      "pressure_hpa": -4.160522814836007,
+      "humidity_pct": 10.824863010485451,
+      "hour_of_day": 0.0,
+      "residual_temp": -4.546351875188444,
+      "residual_pressure": 2.369251327810151,
+      "residual_humidity": 23.02717189118966
+    },
+    "top_features": [
+      {
+        "feature": "residual_humidity",
+        "name": "Humidity seasonal residual",
+        "shap_value": 23.02717189118966,
+        "contribution_pct": 49.5289478379331,
+        "direction": "raises"
+      },
+      {
+        "feature": "humidity_pct",
+        "name": "Relative humidity",
+        "shap_value": 10.824863010485451,
+        "contribution_pct": 23.28310562549965,
+        "direction": "raises"
+      }
+    ],
+    "shap_scope": "statistical_ensemble",
+    "shap_base_value": 12.209513436372925,
+    "shap_explained_score": 38.15974026192582,
+    "shap_status": "computed",
+    "original_values": {
+      "temperature_c": 29.455,
+      "pressure_hpa": 1004.155,
+      "humidity_pct": 58.757
+    },
+    "corrected_values": {
+      "humidity_pct": 59.96935599415618
+    },
+    "imputation": {
+      "humidity_pct": {
+        "original": 58.757,
+        "corrected": 59.96935599415618,
+        "unit": "%",
+        "seasonal_expected": 66.65414444936503,
+        "last_good_value": 58.757,
+        "last_good_timestamp": "2024-05-31T22:00:00",
+        "last_good_weight": 0.8464817248906141,
+        "method": "causal_seasonal_blend",
+        "is_estimate": true
+      }
+    },
+    "correction_status": "suggested"
+  },
+  {
+    "anomaly_id": "SG-20240620T160000",
+    "timestamp": "2024-06-20T16:00:00",
+    "parameter": "temperature_c",
+    "fault_type": "Drift",
+    "confidence": 78.0,
+    "confidence_is_calibrated": false,
+    "severity": "Medium",
+    "explanation": "SHAP (statistical ensemble score): Temperature seasonal residual raises the score (64.9% of absolute SHAP attribution); Temperature raises the score (19.9% of absolute SHAP attribution).\nTemperature shows persistent seasonal-residual and dew-point bias; current temperature residual is +1.33 °C. Suspected calibration drift.",
+    "shap_values": {
+      "temperature_c": 6.59401031450466,
+      "pressure_hpa": 2.366676721092311,
+      "humidity_pct": -0.05187697754790532,
+      "hour_of_day": 0.0,
+      "residual_temp": 21.502410217401312,
+      "residual_pressure": 1.2027379439643093,
+      "residual_humidity": -1.4209586745495062
+    },
+    "top_features": [
+      {
+        "feature": "residual_temp",
+        "name": "Temperature seasonal residual",
+        "shap_value": 21.502410217401312,
+        "contribution_pct": 64.88615767162322,
+        "direction": "raises"
+      },
+      {
+        "feature": "temperature_c",
+        "name": "Temperature",
+        "shap_value": 6.59401031450466,
+        "contribution_pct": 19.8982341341904,
+        "direction": "raises"
+      }
+    ],
+    "shap_scope": "statistical_ensemble",
+    "shap_base_value": 0.0,
+    "shap_explained_score": 30.192924944111354,
+    "shap_status": "computed",
+    "original_values": {
+      "temperature_c": 36.22116666666666,
+      "pressure_hpa": 1002.863,
+      "humidity_pct": 48.11
+    },
+    "corrected_values": {
+      "temperature_c": 36.69751892311932
+    },
+    "imputation": {
+      "temperature_c": {
+        "original": 36.22116666666666,
+        "corrected": 36.69751892311932,
+        "unit": "°C",
+        "seasonal_expected": 34.8955026779527,
+        "last_good_value": 37.02433333333334,
+        "last_good_timestamp": "2024-06-20T15:00:00",
+        "last_good_weight": 0.8464817248906141,
+        "method": "causal_seasonal_blend",
+        "is_estimate": true
+      }
+    },
+    "correction_status": "suggested"
+  },
+  {
+    "anomaly_id": "SG-20240810T080000",
+    "timestamp": "2024-08-10T08:00:00",
+    "parameter": [
+      "temperature_c",
+      "pressure_hpa",
+      "humidity_pct"
+    ],
+    "fault_type": "Dropout",
+    "confidence": 100.0,
+    "confidence_is_calibrated": false,
+    "severity": "Critical",
+    "explanation": "SHAP (hard-rule score): Temperature raises the score (33.3% of absolute SHAP attribution); Atmospheric pressure raises the score (33.3% of absolute SHAP attribution).\nMissing measurements: Temperature, Atmospheric pressure, Relative humidity. The missing-data rule fired; communication loss is a possible cause, not a confirmed diagnosis.",
+    "shap_values": {
+      "temperature_c": 33.33333333333333,
+      "pressure_hpa": 33.33333333333332,
+      "humidity_pct": 33.33333333333333
+    },
+    "top_features": [
+      {
+        "feature": "temperature_c",
+        "name": "Temperature",
+        "shap_value": 33.33333333333333,
+        "contribution_pct": 33.333333333333336,
+        "direction": "raises"
+      },
+      {
+        "feature": "pressure_hpa",
+        "name": "Atmospheric pressure",
+        "shap_value": 33.33333333333332,
+        "contribution_pct": 33.33333333333333,
+        "direction": "raises"
+      }
+    ],
+    "shap_scope": "missing_packet_rule",
+    "shap_base_value": 0.0,
+    "shap_explained_score": 100.0,
+    "shap_status": "computed",
+    "original_values": {
+      "temperature_c": null,
+      "pressure_hpa": null,
+      "humidity_pct": null
+    },
+    "corrected_values": {
+      "temperature_c": 27.505428404228937,
+      "pressure_hpa": 1007.4013003869384,
+      "humidity_pct": 61.95662275183284
+    },
+    "imputation": {
+      "temperature_c": {
+        "original": null,
+        "corrected": 27.505428404228937,
+        "unit": "°C",
+        "seasonal_expected": 27.094249390061705,
+        "last_good_value": 27.58,
+        "last_good_timestamp": "2024-08-10T07:00:00",
+        "last_good_weight": 0.8464817248906141,
+        "method": "causal_seasonal_blend",
+        "is_estimate": true
+      },
+      "pressure_hpa": {
+        "original": null,
+        "corrected": 1007.4013003869384,
+        "unit": "hPa",
+        "seasonal_expected": 1006.6640964351552,
+        "last_good_value": 1007.535,
+        "last_good_timestamp": "2024-08-10T07:00:00",
+        "last_good_weight": 0.8464817248906141,
+        "method": "causal_seasonal_blend",
+        "is_estimate": true
+      },
+      "humidity_pct": {
+        "original": null,
+        "corrected": 61.95662275183284,
+        "unit": "%",
+        "seasonal_expected": 64.44130364063662,
+        "last_good_value": 61.506,
+        "last_good_timestamp": "2024-08-10T07:00:00",
+        "last_good_weight": 0.8464817248906141,
+        "method": "causal_seasonal_blend",
+        "is_estimate": true
+      }
+    },
+    "correction_status": "suggested"
+  },
+  {
+    "anomaly_id": null,
+    "timestamp": "2024-05-02T13:00:00",
+    "parameter": null,
+    "fault_type": "Genuine Event",
+    "confidence": 75.0,
+    "confidence_is_calibrated": false,
+    "severity": "None",
+    "explanation": "Genuine Extreme - Passed: unusual weather accepted; fault SHAP not required.\nRecent sustained heat and coordinated warming/drying with plausible moisture and pressure evolution passed the weather guard; no independent strong fault rule fired.",
+    "shap_values": {},
+    "top_features": [],
+    "shap_scope": null,
+    "shap_base_value": null,
+    "shap_explained_score": null,
+    "shap_status": "not_requested_no_alert",
+    "original_values": {
+      "temperature_c": 41.429,
+      "pressure_hpa": 1000.498,
+      "humidity_pct": 33.948
+    },
+    "corrected_values": {},
+    "imputation": {},
+    "correction_status": "not_applied"
+  }
+]

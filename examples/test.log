@@ -1,0 +1,13 @@
+Spike | 2024-06-25T22:00:00 | SHAP (statistical ensemble score): Temperature seasonal residual raises the score (65.8% of absolute SHAP attribution); Temperature raises the score (28.9% of absolute SHAP attribution).
+Temperature changed +22.47 °C in 1 h; pressure changed +0.19 hPa and humidity +2.00 percentage points. A strong hourly jump triggered the suspected spike rule. | {'temperature_c': 29.177195193646313}
+Frozen | 2024-05-31T23:00:00 | SHAP (statistical ensemble score): Humidity seasonal residual raises the score (49.5% of absolute SHAP attribution); Relative humidity raises the score (23.3% of absolute SHAP attribution).
+Relative humidity repeated across three hourly samples (2 h elapsed) despite changing expected or other readings; suspected stuck sensor. | {'humidity_pct': 59.96935599415618}
+Drift | 2024-06-20T16:00:00 | SHAP (statistical ensemble score): Temperature seasonal residual raises the score (64.9% of absolute SHAP attribution); Temperature raises the score (19.9% of absolute SHAP attribution).
+Temperature shows persistent seasonal-residual and dew-point bias; current temperature residual is +1.33 °C. Suspected calibration drift. | {'temperature_c': 36.69751892311932}
+Dropout | 2024-08-10T08:00:00 | SHAP (hard-rule score): Temperature raises the score (33.3% of absolute SHAP attribution); Atmospheric pressure raises the score (33.3% of absolute SHAP attribution).
+Missing measurements: Temperature, Atmospheric pressure, Relative humidity. The missing-data rule fired; communication loss is a possible cause, not a confirmed diagnosis. | {'temperature_c': 27.505428404228937, 'pressure_hpa': 1007.4013003869384, 'humidity_pct': 61.95662275183284}
+Genuine Event | 2024-05-02T13:00:00 | Genuine Extreme - Passed: unusual weather accepted; fault SHAP not required.
+Recent sustained heat and coordinated warming/drying with plausible moisture and pressure evolution passed the weather guard; no independent strong fault rule fired. | {}
+Out-of-Range | 2024-08-13T16:00:00 | SHAP (hard-rule score): Temperature raises the score (100.0% of absolute SHAP attribution); Atmospheric pressure has no effect on the score (0.0% of absolute SHAP attribution).
+Temperature violated the configured operating bounds or was non-finite; the invalid-reading rule fired. | {'temperature_c': 30.936737227466484}
+PASS: six roots, exact SHAP additivity, streaming/batch parity, no future correction, strict JSON, no raw data mutation.

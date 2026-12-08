@@ -1,0 +1,33 @@
+{
+  "restart": {
+    "restored_alerts": 50,
+    "restored_health_samples": 168,
+    "calibration_preserved": true,
+    "raw_immutable": true,
+    "duplicate_rejected": true
+  },
+  "spike": {
+    "simple_alerts": 1,
+    "recovery_after_restart": true,
+    "distinct_spike_detected": true,
+    "other_sensor_fault_preserved": true
+  },
+  "watchdog": {
+    "expected_interval_seconds": 0.6,
+    "timeout_threshold_seconds": 1.8,
+    "observed_seconds_after_response": 1.823,
+    "one_alert_per_outage": true,
+    "latch_restored": true,
+    "rearmed_after_packet": true,
+    "demo_exempt": true,
+    "no_fabricated_readings": true
+  },
+  "roundtrip_latency_ms": {
+    "count": 183,
+    "mean": 26.893,
+    "p95": 39.703,
+    "max": 45.161,
+    "under_100ms": 183
+  },
+  "passed": true
+}

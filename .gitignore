@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/*.db
+data/*.db-wal
+data/*.db-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+ml/models/*.pkl
+ml/reports/
+# Local environment and generated historical data
+.env
+.env.*
+.streamlit/secrets.toml
+data/kolkata_aws*.csv
+data/ground_truth.csv
+data/synthetic_demo/
+demo_fixture/reports/

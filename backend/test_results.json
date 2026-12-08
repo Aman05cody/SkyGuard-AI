@@ -1,0 +1,71 @@
+{
+  "source": "synthetic weather fixture",
+  "startup_ms": 6357.31,
+  "handler": {
+    "mean_ms": 22.471,
+    "p95_ms": 32.077,
+    "max_ms": 40.514,
+    "under_100_ms": 174,
+    "count": 174
+  },
+  "testclient_roundtrip": {
+    "mean_ms": 26.876,
+    "p95_ms": 36.969,
+    "max_ms": 46.834,
+    "under_100_ms": 174,
+    "count": 174
+  },
+  "sse_two_readings_seconds": 2.053,
+  "passed": true,
+  "by_fault": {
+    "Drift": {
+      "mean_ms": 39.083,
+      "p95_ms": 39.083,
+      "max_ms": 39.083,
+      "under_100_ms": 1,
+      "count": 1
+    },
+    "Dropout": {
+      "mean_ms": 15.986,
+      "p95_ms": 23.021,
+      "max_ms": 31.87,
+      "under_100_ms": 56,
+      "count": 56
+    },
+    "Frozen": {
+      "mean_ms": 37.748,
+      "p95_ms": 37.748,
+      "max_ms": 37.748,
+      "under_100_ms": 1,
+      "count": 1
+    },
+    "Genuine Event": {
+      "mean_ms": 24.497,
+      "p95_ms": 24.497,
+      "max_ms": 24.497,
+      "under_100_ms": 1,
+      "count": 1
+    },
+    "Normal": {
+      "mean_ms": 25.104,
+      "p95_ms": 30.971,
+      "max_ms": 40.043,
+      "under_100_ms": 112,
+      "count": 112
+    },
+    "Out-of-Range": {
+      "mean_ms": 21.716,
+      "p95_ms": 21.716,
+      "max_ms": 21.716,
+      "under_100_ms": 1,
+      "count": 1
+    },
+    "Spike": {
+      "mean_ms": 39.987,
+      "p95_ms": 40.461,
+      "max_ms": 40.514,
+      "under_100_ms": 2,
+      "count": 2
+    }
+  }
+}

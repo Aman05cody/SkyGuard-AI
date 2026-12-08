@@ -1,0 +1,19 @@
+event_id,fault_type,label,sensor,start_timestamp,end_timestamp_exclusive,duration_hours,source,details
+EVT-018,HEATWAVE,NORMAL,ALL,2024-05-01 00:00:00,2024-05-08 00:00:00,168,synthetic_weather,"Synthetic daily maxima 42,43,44,43 C on May 2-5"
+EVT-008,FROZEN,ANOMALY,humidity_pct,2024-05-31 22:00:00,2024-06-01 00:00:00,2,synthetic_fault,Previous reading held for 2 hours
+EVT-009,SLOW_DRIFT,ANOMALY,temperature_c,2024-06-17 00:00:00,2024-06-24 00:00:00,168,synthetic_fault,+0.5 C/day for 7 days
+EVT-001,SPIKE,ANOMALY,temperature_c,2024-06-25 22:00:00,2024-06-25 23:00:00,1,synthetic_fault,One reading shifted by +23
+EVT-011,DROPOUT,ANOMALY,ALL,2024-08-10 08:00:00,2024-08-10 09:00:00,1,synthetic_fault,All three readings missing
+EVT-015,OUT_OF_RANGE,ANOMALY,temperature_c,2024-08-13 16:00:00,2024-08-13 17:00:00,1,synthetic_fault,Invalid reading: 150
+EVT-013,DROPOUT,ANOMALY,ALL,2024-10-08 09:00:00,2024-10-08 13:00:00,4,synthetic_fault,All three readings missing
+EVT-006,FROZEN,ANOMALY,temperature_c,2024-10-17 17:00:00,2024-10-17 19:00:00,2,synthetic_fault,Previous reading held for 2 hours
+EVT-005,SPIKE,ANOMALY,pressure_hpa,2024-10-20 15:00:00,2024-10-20 16:00:00,1,synthetic_fault,One reading shifted by +30
+EVT-017,OUT_OF_RANGE,ANOMALY,humidity_pct,2024-10-25 12:00:00,2024-10-25 13:00:00,1,synthetic_fault,Invalid reading: 130
+EVT-003,SPIKE,ANOMALY,humidity_pct,2024-10-27 18:00:00,2024-10-27 19:00:00,1,synthetic_fault,One reading shifted by -40
+EVT-014,DROPOUT,ANOMALY,ALL,2025-03-03 09:00:00,2025-03-03 15:00:00,6,synthetic_fault,All three readings missing
+EVT-004,SPIKE,ANOMALY,temperature_c,2025-03-10 23:00:00,2025-03-11 00:00:00,1,synthetic_fault,One reading shifted by -20
+EVT-016,OUT_OF_RANGE,ANOMALY,pressure_hpa,2025-05-21 07:00:00,2025-05-21 08:00:00,1,synthetic_fault,Invalid reading: -10
+EVT-012,DROPOUT,ANOMALY,ALL,2025-07-16 23:00:00,2025-07-17 01:00:00,2,synthetic_fault,All three readings missing
+EVT-007,FROZEN,ANOMALY,pressure_hpa,2025-08-11 20:00:00,2025-08-11 22:00:00,2,synthetic_fault,Previous reading held for 2 hours
+EVT-010,SLOW_DRIFT,ANOMALY,temperature_c,2025-10-29 01:00:00,2025-11-05 01:00:00,168,synthetic_fault,-0.5 C/day for 7 days
+EVT-002,SPIKE,ANOMALY,pressure_hpa,2025-11-27 17:00:00,2025-11-27 18:00:00,1,synthetic_fault,One reading shifted by -35
