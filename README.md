@@ -67,6 +67,8 @@ Run from the repository root, using the same environment in both terminals:
 
 ```bash
 python -m pip install -r requirements.txt
+$env:SKYGUARD_MODEL_PATH = "ml/models/skyguard_model_v3.pkl"
+$env:SKYGUARD_DEMO_CSV = "data/kolkata_aws_injected.csv"
 python run_demo.py backend
 ```
 
@@ -94,20 +96,56 @@ The 60-second script samples the heatwave replay, rather than waiting for all 36
 
 ## Results
 
-### ML detector evaluation — synthetic weather fixture
+## ML Detector Evaluation — Historical Kolkata Weather
 
-26,304 hourly observations (2023–2025), 17 injected fault events across five categories. Clean 2023 for training; 2024 for validation/threshold selection; 2025 held out for testing. These are the previously measured ML-layer results, before backend recovery deduplication. They are not results on actual downloaded historical weather.
+26,304 hourly historical weather observations (2023–2025)
+obtained from Open-Meteo historical reanalysis, with 17
+artificially injected fault events across five categories.
 
-| Metric | 2024 validation | 2025 held-out test | Combined 2024–25 |
+2023 data was used for training, 2024 for validation and
+threshold optimization, and 2025 for subsequent evaluation.
+
+### Performance Comparison
+
+| Metric | Original V1 | Tuned V2 | Optimized V3 |
 |---|---:|---:|---:|
-| Precision | 77.31% | 75.90% | 76.49% |
-| Recall | 50.55% | 69.61% | 60.06% |
-| F1-score | 61.13% | 72.62% | 67.28% |
-| False alarm rate | 0.314% | 0.466% | 0.390% |
-| Fault event recall | 10/10 | 7/7 | 17/17 |
-| Heatwave false-positive rate | **0/168 (0%)** | N/A | **0/168 (0%)** |
+| Precision | 6.44% | 14.71% | **28.04%** |
+| Recall | 6.34% | 16.53% | 16.53% |
+| F1-score | 6.39% | 15.56% | **20.80%** |
+| True positives | 23 | 60 | 60 |
+| False positives | 334 | 348 | **154** |
+| False negatives | 340 | 303 | 303 |
+| False alarm rate | 1.94% | 2.03% | **0.90%** |
+| Fault event recall | 14/17 | 14/17 | **15/17** |
+| Heatwave false-positive rate | 0/168 (0%) | 0/168 (0%) | **0/168 (0%)** |
 
-Event recall means at least one alert was raised during an event, not that every faulty reading was detected. The heatwave scenario was used for validation and development; 0% does not establish generalization to unseen real heatwaves. The held-out set contains no labelled heatwave episode. See [metrics](benchmarks/metrics.json) and [per-fault report](benchmarks/per_fault.csv).
+### Optimization Highlights
+
+- Reduced false alarms by 55.75% compared to V2.
+- Improved precision by approximately 4.35x compared to V1.
+- Detected 88.24% of injected fault events.
+- Preserved zero false positives across the labelled
+  historical heatwave period.
+- Introduced Gradient Boosting-based conditional temperature
+  modelling and supervised temporal fault classification.
+- Added multi-window residual analysis and sensor-resolution-aware
+  feature engineering.
+
+### Evaluation Limitations
+
+- Sensor faults are artificially injected into historical
+  reanalysis data, not collected from faulty physical sensors.
+- Event recall measures whether at least one alert was raised
+  during an event, not whether every faulty reading was detected.
+- Reading-level recall remains limited, particularly for slow drift.
+- V3 recall on the 2025 evaluation period declined relative to V2.
+- The selected V3 policy disables standalone statistical and
+  frozen-sensor alert paths.
+- Zero heatwave false positives apply only to the evaluated
+  168-hour historical heatwave period.
+- Independent evaluation on unseen weather data is required.
+
+Detailed evaluation reports: [`ml/reports/v3/`](ml/reports/v3/)
 
 ### Backend reliability and latency — local sequential integration benchmark
 
